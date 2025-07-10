@@ -1,10 +1,11 @@
-import mongoose, { Schema } from "mongoose";
+import mongoose, { Schema, Document } from "mongoose";
 
-export interface IUser  {
-    handle: string,
-    name: string,
-    email: string,
+export interface IUser extends Document  {
+    handle: string
+    name: string
+    email: string
     password: string
+    description: string
 }
 
 const userSchema = new Schema({
@@ -32,6 +33,12 @@ const userSchema = new Schema({
         required: true,
         trim: true
     },
+    description: {
+        type: String,
+        default: '',
+        required: false,
+        trim: true
+    }
 })
 
 const User = mongoose.model<IUser>("User", userSchema)
