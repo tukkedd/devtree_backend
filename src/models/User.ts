@@ -6,6 +6,8 @@ export interface IUser extends Document  {
     email: string
     password: string
     description: string
+    image: string
+    links: string
 }
 
 const userSchema = new Schema({
@@ -38,6 +40,14 @@ const userSchema = new Schema({
         default: '',
         required: false,
         trim: true
+    },
+    image: {
+        type: String,
+        default: ''
+    },
+    links: {
+        type: String,
+        default: '[]'
     }
 })
 
